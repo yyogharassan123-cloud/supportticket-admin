@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 🚫 Disable caching so login.html is always revalidated -->
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  <title>AURA Admin Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100vh;
+      background: url("login.avif") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      width: 100%;
+      max-width: 360px;
+      margin-right: 200px;
+      padding: 28px 26px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn .8s ease;
+    }
+
+    .container h2 {
+      margin-bottom: 8px;
+      font-size: 22px;
+      color: #1e3a8a;
+      font-weight: bold;
+    }
+
+    .container p {
+      margin-bottom: 18px;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .container input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .container input:focus {
+      border-color: #1d4ed8;
+      outline: none;
+      box-shadow: 0 0 5px rgba(29, 78, 216, 0.4);
+    }
+
+    .container button {
+      width: 100%;
+      padding: 12px;
+      background: #1d4ed8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background 0.3s ease;
+    }
+
+    .container button:hover {
+      background: #1e40af;
+    }
+
+    .container a {
+      display: block;
+      margin-top: 12px;     /* link spacing like a real site */
+      font-size: 13px;
+      color: #1e40af;
+      text-decoration: none;
+    }
+
+    .container a:hover {
+      text-decoration: underline;
+    }
+
+    /* Welcome Text Left Side */
+    .welcome-text {
+      position: absolute;
+      top: 25%;
+      left: 60px;
+      color: white;
+      max-width: 500px;
+      z-index: 1;
+      animation: slideIn 1s ease-in-out;
+      margin-left: 80px;
+    }
+
+    .welcome-text h1 {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .welcome-text p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* form centered and tidy */
+    form {
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+  </style>
+
+  <!-- Keep database logic -->
+  <script type="module" src="login.js" defer></script>
+</head>
+<body>
+  <!-- Welcome message -->
+  <div class="welcome-text">
+    <h1>Hello Admin 👋</h1>
+    <p><b>Welcome to AURA</b>. Manage tickets, monitor issues in real-time, and ensure smooth operations easily.</p>
+  </div>
+
+  <!-- Login Box -->
+  <div class="container">
+    <h2>Welcome back, Admin!</h2>
+    <p>Please login to continue managing your system</p>
+
+    <form>
+      <!-- preserve IDs for login.js -->
+      <input type="email" id="email" placeholder="Enter your organization email" required>
+      <input type="password" id="password" placeholder="Enter your password" required>
+      <button type="submit" id="submit">Login</button>
+
+      <!-- links (no button) -->
+      <a href="#">Forgot password?</a>
+      <a href="signup.html">Create an account</a>
+    </form>
+  </div>
+</body>
+</html>

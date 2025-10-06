@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AURA Admin Dashboard</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    display: flex;
+    background: url("login.avif") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 0;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 240px;
+    background: rgba(31,41,55,0.95);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .profile { 
+    text-align: center; 
+    margin-bottom: 18px; 
+  }
+  .profile img { 
+    width: 110px; 
+    height: 80px; 
+    border-radius: 50%; 
+    margin-bottom: 8px; 
+  }
+  .profile h3 { 
+    margin: 0; 
+    font-size: 16px; 
+    color: #fff; 
+  }
+
+  .menu { 
+    margin-top: 10px; 
+    flex: 1; 
+  }
+  .menu a {
+    display: block;
+    padding: 10px 12px;
+    color: #d1d5db;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 15px;   /* ✅ unified menu text size */
+    cursor: pointer;
+  }
+  .menu a.active, .menu a:hover { 
+    background: #374151; 
+    color: #fff; 
+  }
+
+  /* Logout button at bottom */
+  .logout-btn {
+    margin-top: auto;
+    padding: 12px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;   /* ✅ same as menu text */
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .logout-btn:hover { 
+    background: #b91c1c; 
+  }
+
+  /* Main content area */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+  }
+  .header {
+    padding: 16px;
+    background: rgba(30,64,175,0.95);
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ticket-list {
+    flex: 1;
+    background: rgba(17,24,39,0.9);
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #374151;
+  }
+  .ticket-list p {
+    font-size: 16px;
+    color: #9ca3af;
+  }
+  .ticket-detail {
+    flex: 1;
+    background: rgba(17,24,39,0.9);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #9ca3af;
+    font-size: 15px;
+    font-style: italic;
+  }
+</style>
+
+<script type="module" src="admin.js"></script>
+<script type="module" src="logout.js"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="profile">
+      <img src="AURA logo.png" alt="Admin">
+      <h3>WELCOME, Admin</h3>
+    </div>
+    <div class="menu">
+      <a class="active" id="menu-dashboard">Dashboard</a>
+      <a id="menu-chat" href="chat.html">Chat</a>
+      <a id="menu-tickets" href="history.html">Tickets History</a>
+      <!-- Settings removed -->
+    </div>
+    <button class="logout-btn" id="menu-logout">Logout</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+  <!-- tickets list/table container -->
+<div id="tickets"></div>
+
+<!-- chat panel -->
+<div id="chat" style="margin-top:16px;"></div>
+
+
+
+  </div>
+
+  
+</body>
+</html>
