@@ -66,19 +66,14 @@
       flex:1; min-width:220px; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.06);
       background:rgba(255,255,255,.03); color:#fff;
     }
-    /* ▼ make dropdown text black (visible in native menu) */
     .select, .date {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,.06);
-      background: rgba(255,255,255,.03);
-      color: #fff;              /* main menu text = white */
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.06);
+      background:rgba(255,255,255,.03);
+      color:#fff;
     }
-    /* submenu text */
-    .select option {
-      color: #000;              /* dropdown options = black */
-      background: #fff;         /* background for readability */
-    }
+    .select option { color:#000; background:#fff; }
 
     .btn{
       padding:10px 14px; border:none; border-radius:8px; cursor:pointer; font-weight:600;
@@ -101,7 +96,6 @@
   </style>
 </head>
 <body>
-  <!-- Sidebar -->
   <div class="sidebar">
     <div class="profile">
       <img src="AURA logo.png" alt="Admin">
@@ -115,7 +109,6 @@
     <button class="logout-btn" id="menu-logout">Logout</button>
   </div>
 
-  <!-- Main -->
   <div class="main">
     <div class="header">
       <span>Tickets History</span>
@@ -124,7 +117,6 @@
 
     <div class="content-wrap">
       <div class="card">
-        <!-- Filters / toolbar -->
         <div class="toolbar">
           <input id="q" class="search" type="search" placeholder="Search title/ticket ID..." />
           <select id="category" class="select">
@@ -134,15 +126,11 @@
             <option>Network</option>
             <option>Account</option>
           </select>
-
-          <!-- Single date filter (Closed on) -->
           <input id="closedOn" class="date" type="date" />
-
           <button id="apply" class="btn btn-primary">Apply</button>
           <button id="clear" class="btn btn-ghost">Clear</button>
         </div>
 
-        <!-- Table -->
         <div style="overflow:auto; border-radius:10px; border:1px solid rgba(255,255,255,.04);">
           <table>
             <thead>
@@ -164,132 +152,7 @@
     </div>
   </div>
 
-  <!-- Firebase placeholder (kept fully hidden and safe) -->
-  <!--
-  ========================= FIREBASE (uncomment when ready) =========================
-  <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-firestore-compat.js"></script>
-  <script>
-    const firebaseConfig = { /* your config here */ };
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-
-    // Live listener example (completed tickets order by closedAt desc)
-    // db.collection('tickets')
-    //   .where('isClosed', '==', true)
-    //   .orderBy('closedAt', 'desc')
-    //   .onSnapshot(snap => {
-    //     const items = [];
-    //     snap.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
-    //     allItems = items;
-    //     renderHistory(allItems);
-    //   });
-  </script>
-  ================================================================================ 
-  -->
-
   <script type="module" src="logout.js"></script>
-
-  <!-- App JS -->
-  <script>
-    // Prevent showing this page again from bfcache after logout
-    window.addEventListener('pageshow', function (e) {
-      if (e.persisted) {
-        window.location.reload();
-      }
-    });
-
-    // state
-    let allItems = [];       // fill from Firebase later
-    let filtered = [];
-
-    // utils
-    const fmtDate = ms => {
-      if (!ms) return "-";
-      const d = new Date(ms);
-      const y = d.getFullYear();
-      const m = String(d.getMonth()+1).padStart(2,"0");
-      const day = String(d.getDate()).padStart(2,"0");
-      return `${y}-${m}-${day}`;
-    };
-    const escapeHtml = str => String(str ?? "")
-      .replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-
-    // render
-    function renderHistory(items){
-      const body = document.getElementById('historyBody');
-      const empty = document.getElementById('emptyState');
-      body.innerHTML = '';
-      if (!items || items.length === 0){
-        empty.style.display = 'block';
-        return;
-      }
-      empty.style.display = 'none';
-
-      items.forEach(t => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${escapeHtml(t.id)}</td>
-          <td>${escapeHtml(t.title)}</td>
-          <td>${escapeHtml(t.category)}</td>
-          <td>${fmtDate(t.closedAt)}</td>
-          <td>${escapeHtml(t.handledBy || '')}</td>
-          <td><span class="pill">${escapeHtml(t.status || 'Closed')}</span></td>
-        `;
-        body.appendChild(tr);
-      });
-    }
-
-    function applyFilters(){
-      const q = document.getElementById('q').value.trim().toLowerCase();
-      const cat = document.getElementById('category').value;
-      const closedOnVal = document.getElementById('closedOn').value; // yyyy-mm-dd
-
-      filtered = allItems.filter(t => {
-        if (q && !(`${t.id}`.toLowerCase().includes(q) || (t.title||'').toLowerCase().includes(q))) return false;
-        if (cat && t.category !== cat) return false;
-
-        if (closedOnVal){
-          if (!t.closedAt) return false;
-          const d = new Date(t.closedAt);
-          const y = d.getFullYear();
-          const m = String(d.getMonth()+1).padStart(2,'0');
-          const day = String(d.getDate()).padStart(2,'0');
-          const ticketDate = `${y}-${m}-${day}`;
-          if (ticketDate !== closedOnVal) return false;
-        }
-
-        return true;
-      });
-
-      renderHistory(filtered);
-    }
-
-    function clearFilters(){
-      document.getElementById('q').value = '';
-      document.getElementById('category').value = '';
-      document.getElementById('closedOn').value = '';
-      renderHistory(allItems);
-    }
-
-    // nav + events
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('menu-dashboard').addEventListener('click', () => {
-        window.location.href = "main.html";
-      });
-      document.getElementById('menu-chat').addEventListener('click', () => {
-        window.location.href = "chat.html";
-      });
-      document.getElementById('menu-tickets').addEventListener('click', () => {
-        window.location.href = "history.html";
-      });
-
-      document.getElementById('apply').addEventListener('click', applyFilters);
-      document.getElementById('clear').addEventListener('click', clearFilters);
-
-      // initial empty render (until Firebase is connected)
-      renderHistory(allItems);
-    });
-  </script>
+  <script type="module" src="history.js"></script>
 </body>
 </html>

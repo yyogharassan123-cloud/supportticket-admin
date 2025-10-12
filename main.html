@@ -4,133 +4,224 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>AURA Admin Dashboard</title>
-<style>
-  body {
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    height: 100vh;
-    display: flex;
-    background: url("login.avif") no-repeat center center fixed;
-    background-size: cover;
-    color: white;
-    position: relative;
-  }
-  body::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 0;
-  }
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100vh;
+      display: flex;
+      background: url("login.avif") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 0;
+    }
 
-  /* Sidebar */
-  .sidebar {
-    width: 240px;
-    background: rgba(31,41,55,0.95);
-    display: flex;
-    flex-direction: column;
-    padding: 20px 12px;
-    position: relative;
-    z-index: 1;
-  }
-  .profile { 
-    text-align: center; 
-    margin-bottom: 18px; 
-  }
-  .profile img { 
-    width: 110px; 
-    height: 80px; 
-    border-radius: 50%; 
-    margin-bottom: 8px; 
-  }
-  .profile h3 { 
-    margin: 0; 
-    font-size: 16px; 
-    color: #fff; 
-  }
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: rgba(31,41,55,0.95);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .profile {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .profile img {
+      width: 110px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 8px;
+    }
+    .profile h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #fff;
+    }
+    .menu {
+      margin-top: 10px;
+      flex: 1;
+    }
+    .menu a {
+      display: block;
+      padding: 10px 12px;
+      color: #d1d5db;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .menu a.active, .menu a:hover {
+      background: #374151;
+      color: #fff;
+    }
+    .logout-btn {
+      margin-top: auto;
+      padding: 12px;
+      background: #dc2626;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .logout-btn:hover {
+      background: #b91c1c;
+    }
 
-  .menu { 
-    margin-top: 10px; 
-    flex: 1; 
-  }
-  .menu a {
-    display: block;
-    padding: 10px 12px;
-    color: #d1d5db;
-    text-decoration: none;
-    border-radius: 8px;
-    margin-bottom: 6px;
-    font-size: 15px;   /* ✅ unified menu text size */
-    cursor: pointer;
-  }
-  .menu a.active, .menu a:hover { 
-    background: #374151; 
-    color: #fff; 
-  }
+    /* Main content area */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+    .header {
+      padding: 16px;
+      background: rgba(30,64,175,0.95);
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-  /* Logout button at bottom */
-  .logout-btn {
-    margin-top: auto;
-    padding: 12px;
-    background: #dc2626;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;   /* ✅ same as menu text */
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.3s;
-  }
-  .logout-btn:hover { 
-    background: #b91c1c; 
-  }
+    /* Create account box */
+    #create-account {
+      background: rgba(255,255,255,.06);
+      padding: 12px;
+      border-radius: 10px;
+      margin: 16px;
+    }
+    
 
-  /* Main content area */
-  .main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    z-index: 1;
-  }
-  .header {
-    padding: 16px;
-    background: rgba(30,64,175,0.95);
-    font-size: 18px;
-    font-weight: bold;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .ticket-list {
-    flex: 1;
-    background: rgba(17,24,39,0.9);
-    padding: 16px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-bottom: 1px solid #374151;
-  }
-  .ticket-list p {
-    font-size: 16px;
-    color: #9ca3af;
-  }
-  .ticket-detail {
-    flex: 1;
-    background: rgba(17,24,39,0.9);
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #9ca3af;
-    font-size: 15px;
-    font-style: italic;
-  }
-</style>
+    /* === INCOMING TICKETS DESIGN === */
+    #tickets {
+      background: rgba(17,24,39,0.9);
+      margin: 0 16px 16px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
 
-<script type="module" src="admin.js"></script>
-<script type="module" src="logout.js"></script>
+    .ticket-card {
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      background: rgba(40, 40, 40, 0.85);
+    }
+    .ticket-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 20px rgba(255,255,255,0.1);
+    }
+
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .ticket-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .ticket-title span {
+      font-weight: 400;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    .ticket-meta {
+      font-size: 14px;
+      margin-top: 5px;
+      color: #f5f5f5;
+    }
+
+    /* Status colors */
+    .status-pending {
+      border-left: 5px solid #ff5c8d;
+      background: linear-gradient(90deg, rgba(255,92,141,0.25), rgba(255,150,170,0.15));
+    }
+    .status-inprogress {
+      border-left: 5px solid #ffb84d;
+      background: linear-gradient(90deg, rgba(255,184,77,0.25), rgba(255,214,120,0.15));
+    }
+    .status-resolved {
+      border-left: 5px solid #5ce65c;
+      background: linear-gradient(90deg, rgba(92,230,92,0.25), rgba(180,255,180,0.15));
+    }
+    .status-warranty {
+      border-left: 5px solid #66ccff;
+      background: linear-gradient(90deg, rgba(102,204,255,0.25), rgba(180,240,255,0.15));
+    }
+
+    /* Buttons + Inputs refresh */
+    input, select, button {
+      font-family: inherit;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #555;
+      background: rgba(255,255,255,0.9);
+      color: #111;
+      font-size: 14px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 5px #1d4ed8;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    .btn-assign {
+      background: #1d4ed8;
+      color: white;
+    }
+    .btn-update {
+      background: #16a34a;
+      color: white;
+    }
+    .btn-delete {
+      background: #dc2626;
+      color: white;
+    }
+  </style>
+
+  <script type="module" src="admin.js"></script>
+  <script type="module" src="logout.js"></script>
 </head>
+
 <body>
   <!-- Sidebar -->
   <div class="sidebar">
@@ -139,26 +230,41 @@
       <h3>WELCOME, Admin</h3>
     </div>
     <div class="menu">
-      <a class="active" id="menu-dashboard">Dashboard</a>
+      <a class="active" id="menu-dashboard" href="main.html">Dashboard</a>
       <a id="menu-chat" href="chat.html">Chat</a>
       <a id="menu-tickets" href="history.html">Tickets History</a>
-      <!-- Settings removed -->
     </div>
     <button class="logout-btn" id="menu-logout">Logout</button>
   </div>
 
   <!-- Main Content -->
   <div class="main">
-  <!-- tickets list/table container -->
-<div id="tickets"></div>
+    <div id="create-account">
+      <h3 style="margin:0 0 8px;">Create Account</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="newName" placeholder="Full name"/>
+        <input id="newEmail" type="email" placeholder="Email"/>
+        <select id="newRole">
+          <option value="technician">technician</option>
+          <option value="user">user</option>
+        </select>
+        <button id="btnCreate" class="btn-assign">Create</button>
+      </div>
+      <p style="color:#9ca3af;font-size:13px;margin-top:6px;">
+        A temporary password will be set. New users must verify their email on first login.
+      </p>
+    </div>
 
-<!-- chat panel -->
-<div id="chat" style="margin-top:16px;"></div>
-
-
-
+<!-- Enhanced Incoming Tickets section -->
+<div id="tickets">
+  <!-- Tickets will load dynamically -->
+  <div id="loadingTickets" style="text-align:center;padding:20px;font-size:15px;opacity:0.7;">
+    Loading tickets...
   </div>
+</div>
 
-  
+    <!-- chat panel -->
+    <div id="chat" style="margin-top:16px;"></div>
+  </div>
 </body>
 </html>
