@@ -1,5 +1,4 @@
 // logout.js
-
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
 import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 
@@ -19,39 +18,56 @@ const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 document.addEventListener("DOMContentLoaded", () => {
-  const logoutBtn = document.getElementById("menu-logout");
+  const sidebarLogout  = document.getElementById("menu-logout");   // may not exist anymore
+  const profileLogout  = document.getElementById("profileLogout"); // avatar dropdown button
 
-  // 🔹 Logout button
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
-      if (confirm("Are you sure you want to logout?")) {
-        signOut(auth)
-          .then(() => {
-            sessionStorage.clear();
-            localStorage.clear();
-            window.location.replace("index.html");
-          })
-          .catch((error) => {
-            alert("Error during logout: " + error.message);
-          });
-      }
-    });
+  // Reusable logout
+  async function doLogout() {
+    try {
+      await signOut(auth);
+      try { sessionStorage.clear(); localStorage.clear(); } catch {}
+      window.location.replace("index.html");
+    } catch (error) {
+      alert("Error during logout: " + (error?.message || error));
+    }
   }
+
+  // Attach a guarded handler (capture phase -> runs before any other listeners)
+  function attachGuardedLogout(el) {
+    if (!el) return;
+    el.addEventListener(
+      "click",
+      async (e) => {
+        // Intercept and block other handlers (like the one in admin.js)
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+
+        const confirmOut = confirm("Are you sure you want to logout?");
+        if (!confirmOut) return;
+
+        await doLogout();
+      },
+      true // <-- capture phase
+    );
+  }
+
+  // Wire up both if present
+  attachGuardedLogout(profileLogout);
+  attachGuardedLogout(sidebarLogout);
 
   // 🔹 Auth state watcher
   onAuthStateChanged(auth, (user) => {
-    const currentPage = window.location.pathname.split("/").pop();
-    const isLoginPage = currentPage === "index.html";
+    const currentPage = (window.location.pathname.split("/").pop() || "").toLowerCase();
+    const isLoginPage = currentPage === "index.html" || currentPage === "";
 
     if (user) {
       // ✅ Logged in
       if (isLoginPage) {
-        // Immediately bounce out of login page if already signed in
         const lastPage = sessionStorage.getItem("lastPage") || "main.html";
         window.location.replace(lastPage);
       } else {
-        // Remember last protected page
-        sessionStorage.setItem("lastPage", currentPage);
+        sessionStorage.setItem("lastPage", currentPage || "main.html");
       }
     } else {
       // ❌ Not logged in

@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Verified → allow entry
       sessionStorage.setItem('auraAuth', 'true');
       const lastPage = sessionStorage.getItem('lastPage') || 'main.html';
-      alert('Logging in...');
+      alert('Sucessfully Login. Welcome back!');
       window.location.replace(lastPage);
     } catch (err) {
       alert(err.message || 'Login failed');
